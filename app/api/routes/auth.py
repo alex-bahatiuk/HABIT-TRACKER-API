@@ -1,4 +1,5 @@
 import os
+import secrets
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -81,12 +82,12 @@ def google_login(data: GoogleLoginRequest, db: Session = Depends(get_db)):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Google account has no email"
         )
-        user = db.query(User).filter(User.email == email).first()
+    user = db.query(User).filter(User.email == email).first()
 
     if not user:
         user = User(
             email=email,
-            hashed_password=hash_password("GOOGLE_ACCOUNT")
+            hashed_password=hash_password(secrets.token_urlsafe(32))
         )
         db.add(user)
         db.commit()
