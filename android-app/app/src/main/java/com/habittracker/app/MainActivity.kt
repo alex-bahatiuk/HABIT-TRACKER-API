@@ -30,66 +30,66 @@ class MainActivity : ComponentActivity() {
             HabitTrackerTheme {
                 Box(
                     modifier = Modifier.fillMaxSize().safeDrawingPadding()
-                )
+                ) {
 
                     var currentScreen by remember {
                         mutableStateOf("welcome")
                     }
 
-                        var selectedGoal by remember { mutableStateOf<GoalCategory?>(null) }
-                        val registerViewModel: RegisterViewModel = viewModel()
-                        when (currentScreen) {
+                    var selectedGoal by remember { mutableStateOf<GoalCategory?>(null) }
+                    val registerViewModel: RegisterViewModel = viewModel()
+                    when (currentScreen) {
 
-                            "welcome" -> {
-                                WelcomeScreen(
-                                    onNextClick = {
-                                        currentScreen = "setup"
-                                    }
-                                )
+                        "welcome" -> {
+                            WelcomeScreen(
+                                onNextClick = {
+                                    currentScreen = "setup"
+                                }
+                            )
                         }
 
                         "setup" -> {
-                        SetupScreen(
-                            onNextClick = {
-                                currentScreen = "habits"
-                            }
-                        )
-                    }
+                            SetupScreen(
+                                onNextClick = {
+                                    currentScreen = "habits"
+                                }
+                            )
+                        }
 
                         "habits" -> {
-                        HabitSelectionScreen(
-                            onNextClick = {
-                                currentScreen = "login"
-                            }
-                        )
-                    }
+                            HabitSelectionScreen(
+                                onNextClick = {
+                                    currentScreen = "login"
+                                }
+                            )
+                        }
 
                         "login" -> {
-                        LoginScreen(
-                            onRegisterClick = {
-                                currentScreen = "register"
-                            },
-                            onLoginSuccess = { currentScreen = "home" }
-                        )
-                    }
+                            LoginScreen(
+                                onRegisterClick = {
+                                    currentScreen = "register"
+                                },
+                                onLoginSuccess = { currentScreen = "home" }
+                            )
+                        }
 
                         "register" -> {
-                        RegisterScreen(
-                            onBackToLogin = {
-                                currentScreen = "login"
-                            },
-                            viewModel = registerViewModel
-                        )
-                    }
+                            RegisterScreen(
+                                onBackToLogin = {
+                                    currentScreen = "login"
+                                },
+                                viewModel = registerViewModel
+                            )
+                        }
 
                         "home" -> {
-                        HomeScreen()
-                    }
+                            HomeScreen()
+                        }
                     }
                 }
             }
         }
-    }
+    }}
 
 
 
