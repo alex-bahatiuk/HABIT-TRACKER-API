@@ -38,6 +38,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Person
 
 @Composable
 fun HomeScreen() {
@@ -198,15 +204,51 @@ fun HomeScreen() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceAround
-            ) {
-                Text(stringResource(R.string.home_tab_home))
-                Text(stringResource(R.string.home_tab_stats))
-                Text("+")
-                Text(stringResource(R.string.home_tab_profile))
-            }
+        NavigationBar {
+            NavigationBarItem(
+                selected = true,
+                onClick = { },
+                icon = {
+                    Icon(Icons.Default.Home, null)
+                },
+                label = {
+                    Text(stringResource(R.string.home_tab_home), fontSize = 8.sp)
+                }
+            )
+
+            NavigationBarItem(
+                selected = false,
+                onClick = { },
+                icon = {
+                    Icon(Icons.Default.List, null)
+                },
+                label = {
+                    Text(stringResource(R.string.home_tab_stats), fontSize = 8.sp)
+                }
+            )
+
+            NavigationBarItem(
+                selected = false,
+                onClick = { showAddDialog = true },
+                icon = {
+                    Icon(Icons.Default.Add, null)
+                },
+                label = {
+                    Text(stringResource(R.string.home_tab_add), fontSize = 8.sp)
+                }
+            )
+
+            NavigationBarItem(
+                selected = false,
+                onClick = { },
+                icon = {
+                    Icon(Icons.Default.Person, null)
+                },
+                label = {
+                    Text(stringResource(R.string.home_tab_profile), fontSize = 8.sp)
+                }
+            )
+        }
             if (showAddDialog) {
 
                 var habitName by remember {

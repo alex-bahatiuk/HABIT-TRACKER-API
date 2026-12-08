@@ -43,4 +43,6 @@
     <string name="home_tab_home">Główna</string>
     <string name="home_tab_stats">Statystyki</string>
     <string name="home_tab_profile">Profil</string>
+    <string name="home_tab_add">Dodaj</string>
+
 </resources>

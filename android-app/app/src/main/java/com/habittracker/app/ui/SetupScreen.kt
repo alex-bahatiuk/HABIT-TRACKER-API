@@ -45,7 +45,6 @@ fun SetupScreen(
         GoalCategory.ENERGY,
         GoalCategory.PRODUCTIVITY,
         GoalCategory.MOOD,
-        GoalCategory.CONFIDENCE,
         GoalCategory.DISCIPLINE
     )
     BoxWithConstraints(

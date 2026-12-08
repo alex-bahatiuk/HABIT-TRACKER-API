@@ -51,5 +51,6 @@
     <string name="home_tab_home">Home</string>
     <string name="home_tab_stats">Stats</string>
     <string name="home_tab_profile">Profile</string>
+    <string name="home_tab_add">Add</string>
 
 </resources>
