@@ -44,6 +44,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.foundation.layout.Box
 
 @Composable
 fun HomeScreen() {
@@ -85,89 +86,94 @@ fun HomeScreen() {
     mutableStateOf(false)
     }
 
+    var selectedTab by remember {
+        mutableStateOf("home")
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp)
     ) {
+        if (selectedTab == "home") {
 
-        Text(
-            text = stringResource(R.string.home_greeting),
-            fontSize = 30.sp,
-            fontWeight = FontWeight.Bold
-        )
+            Text(
+                text = stringResource(R.string.home_greeting),
+                fontSize = 30.sp,
+                fontWeight = FontWeight.Bold
+            )
 
-        Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
-        Text(
-            text = stringResource(R.string.home_today),
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
+            Text(
+                text = stringResource(R.string.home_today),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
 
-        Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-        HorizontalDivider()
+            HorizontalDivider()
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        habits.forEach { habit ->
+            habits.forEach { habit ->
 
-            Row(
-                modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked = habit.id in completedHabits,
-                    onCheckedChange = { checked ->
-                        if (checked) {
-                            completedHabits.add(habit.id)
-                            if (token != null) {
-                                val day = java.time.LocalDate.now().toString()
-                                viewModel.checkHabit(
-                                    token = token,
-                                    habitId = habit.id,
-                                    day = day
-                                )
-                            }
-                        } else {
-                            completedHabits.remove(habit.id)
-                            if (token != null) {
-                                val day = java.time.LocalDate.now().toString()
-
-                                viewModel.uncheckHabit(
-                                    token = token,
-                                    habitId = habit.id,
-                                    day = day
-                                )
-                            }
-                        }
-                    }
-                )
-
-                Text(
-                    text = habit.name,
-                    fontSize = 18.sp,
-                    modifier = Modifier.weight(1f)
-                )
-
-                IconButton(
-                    onClick = {
-                        if (token != null) {
-                            viewModel.deleteHabit(
-                                token = token,
-                                habitId = habit.id
-                            )
-                        }
-                    }
+                Row(
+                    modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = "Delete habit"
+                    Checkbox(
+                        checked = habit.id in completedHabits,
+                        onCheckedChange = { checked ->
+                            if (checked) {
+                                completedHabits.add(habit.id)
+                                if (token != null) {
+                                    val day = java.time.LocalDate.now().toString()
+                                    viewModel.checkHabit(
+                                        token = token,
+                                        habitId = habit.id,
+                                        day = day
+                                    )
+                                }
+                            } else {
+                                completedHabits.remove(habit.id)
+                                if (token != null) {
+                                    val day = java.time.LocalDate.now().toString()
+
+                                    viewModel.uncheckHabit(
+                                        token = token,
+                                        habitId = habit.id,
+                                        day = day
+                                    )
+                                }
+                            }
+                        }
                     )
+
+                    Text(
+                        text = habit.name,
+                        fontSize = 18.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    IconButton(
+                        onClick = {
+                            if (token != null) {
+                                viewModel.deleteHabit(
+                                    token = token,
+                                    habitId = habit.id
+                                )
+                            }
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Delete habit"
+                        )
+                    }
                 }
             }
-        }
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -196,18 +202,28 @@ fun HomeScreen() {
                 text = "${completedHabits.size} / ${habits.size}",
                 fontSize = 24.sp
             )
+        }
 
+        if (selectedTab == "stats" && token != null) {
+            Box(modifier = Modifier.weight(1f)) {
+                StatsScreen(
+                    token = token,
+                    viewModel = viewModel
+                )
+            }
+        }
+
+        if (selectedTab != "stats") {
             Spacer(modifier = Modifier.weight(1f))
-
-
+        }
             HorizontalDivider()
 
             Spacer(modifier = Modifier.height(16.dp))
 
         NavigationBar {
             NavigationBarItem(
-                selected = true,
-                onClick = { },
+                selected = selectedTab == "home",
+                onClick = { selectedTab = "home" },
                 icon = {
                     Icon(Icons.Default.Home, null)
                 },
@@ -217,8 +233,8 @@ fun HomeScreen() {
             )
 
             NavigationBarItem(
-                selected = false,
-                onClick = { },
+                selected = selectedTab == "stats",
+                onClick = { selectedTab = "stats" },
                 icon = {
                     Icon(Icons.Default.List, null)
                 },
