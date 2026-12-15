@@ -47,7 +47,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.foundation.layout.Box
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onLogout: () -> Unit){
     val context = LocalContext.current
     val viewModel: HabitViewModel = viewModel()
     val habits = viewModel.habits
@@ -213,7 +213,17 @@ fun HomeScreen() {
             }
         }
 
-        if (selectedTab != "stats") {
+        if (selectedTab == "profile") {
+            Box(modifier = Modifier.weight(1f)) {
+                ProfileScreen(
+                    habitsCount = habits.size,
+                    onLogout = { TokenManager.clearToken(context)
+                        onLogout( )}
+                )
+            }
+        }
+
+        if (selectedTab == "home") {
             Spacer(modifier = Modifier.weight(1f))
         }
             HorizontalDivider()
@@ -255,8 +265,8 @@ fun HomeScreen() {
             )
 
             NavigationBarItem(
-                selected = false,
-                onClick = { },
+                selected = selectedTab == "profile",
+                onClick = { selectedTab = "profile" },
                 icon = {
                     Icon(Icons.Default.Person, null)
                 },

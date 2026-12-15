@@ -83,7 +83,9 @@ class MainActivity : ComponentActivity() {
                         }
 
                         "home" -> {
-                            HomeScreen()
+                            HomeScreen(onLogout = {
+                                currentScreen = "login"
+                            })
                         }
                     }
                 }
