@@ -31,6 +31,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
     
     user = User(
         email=user_data.email,
+        name=user_data.name,
         hashed_password=hash_password(user_data.password),
     )
 
@@ -74,6 +75,7 @@ def google_login(data: GoogleLoginRequest, db: Session = Depends(get_db)):
         )
 
     email = google_user.get("email")
+    name = google_user.get("given_name")
 
     if not email:
         raise HTTPException(
@@ -85,9 +87,15 @@ def google_login(data: GoogleLoginRequest, db: Session = Depends(get_db)):
     if not user:
         user = User(
             email=email,
+            name=name,
             hashed_password=hash_password(secrets.token_urlsafe(32))
         )
         db.add(user)
+        db.commit()
+        db.refresh(user)
+
+    elif not user.name and name:
+        user.name = name
         db.commit()
         db.refresh(user)
 

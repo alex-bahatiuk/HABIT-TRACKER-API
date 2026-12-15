@@ -10,6 +10,7 @@ def load_common_passwords():
 COMMON_PASSWORDS = load_common_passwords()
 class UserCreate(BaseModel):
     email: EmailStr
+    name: str | None = Field(default=None, min_length=1, max_length=100)
     password: str = Field(min_length=8, max_length=72)
 
     @field_validator("password")
@@ -31,5 +32,6 @@ class UserCreate(BaseModel):
 class UserOut(BaseModel):
     id: int
     email: EmailStr
+    name: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
