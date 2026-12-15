@@ -8,6 +8,8 @@ import retrofit2.http.POST
 import com.habittracker.app.model.RegisterRequest
 import com.habittracker.app.model.TokenResponse
 import com.habittracker.app.model.UserResponse
+import retrofit2.http.GET
+import retrofit2.http.Header
 
 interface AuthApi {
 
@@ -27,4 +29,9 @@ interface AuthApi {
     suspend fun googleLogin(
         @Body request: GoogleLoginRequest
     ): TokenResponse
+
+    @GET("auth/me")
+    suspend fun getMe(
+        @Header("Authorization") token: String
+    ): UserResponse
 }

@@ -10,7 +10,7 @@ object ApiClient {
     private const val BASE_URL = "https://habit.triketime.com/"
 
     private val logging = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+        level = HttpLoggingInterceptor.Level.NONE
     }
 
     private val client = OkHttpClient.Builder()
