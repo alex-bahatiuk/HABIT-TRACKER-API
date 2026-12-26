@@ -44,5 +44,8 @@
     <string name="home_tab_stats">Статистика</string>
     <string name="home_tab_profile">Профиль</string>
     <string name="home_tab_add">Добавить</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_habits_count">Количество привычек: %1$d</string>
+    <string name="profile_logout">Выйти из аккаунта</string>
 
 </resources>

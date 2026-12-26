@@ -44,5 +44,8 @@
     <string name="home_tab_stats">Statystyki</string>
     <string name="home_tab_profile">Profil</string>
     <string name="home_tab_add">Dodaj</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_habits_count">Liczba nawyków: %1$d</string>
+    <string name="profile_logout">Wyloguj się</string>
 
 </resources>

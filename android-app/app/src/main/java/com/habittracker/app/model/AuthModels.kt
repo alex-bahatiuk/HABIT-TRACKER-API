@@ -11,7 +11,8 @@ data class GoogleLoginRequest(
 
 data class UserResponse(
     val id: Int,
-    val email: String
+    val email: String,
+    val name: String? = null
 )
 
 data class TokenResponse(

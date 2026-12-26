@@ -52,5 +52,8 @@
     <string name="home_tab_stats">Stats</string>
     <string name="home_tab_profile">Profile</string>
     <string name="home_tab_add">Add</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_habits_count">Number of habits: %1$d</string>
+    <string name="profile_logout">Sign out</string>
 
 </resources>
