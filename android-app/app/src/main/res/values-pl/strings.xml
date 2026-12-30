@@ -60,6 +60,12 @@
     <string name="dialog_weekly_target">Cel tygodniowy: %1$d</string>
     <string name="dialog_cancel">Anuluj</string>
     <string name="dialog_add">Dodaj</string>
+    <string name="login_email">Adres e-mail</string>
+    <string name="login_password">Hasło</string>
+    <string name="login_button">Zaloguj się</string>
+    <string name="login_google">Kontynuuj z Google</string>
+    <string name="login_register">Zarejestruj się</string>
+    <string name="login_error">Nieprawidłowy e-mail lub hasło</string>
 
 
 </resources>

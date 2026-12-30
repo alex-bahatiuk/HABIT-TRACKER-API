@@ -35,6 +35,7 @@ import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.habittracker.app.R
 import com.habittracker.app.model.GoogleLoginRequest
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun LoginScreen(onRegisterClick: () ->
@@ -80,7 +81,7 @@ Unit, onLoginSuccess: () -> Unit) {
             value = email,
             onValueChange = { email = it },
             label = {
-                Text("Email")
+                Text(stringResource(R.string.login_email))
             },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -95,7 +96,7 @@ Unit, onLoginSuccess: () -> Unit) {
             value = password,
             onValueChange = { password = it },
             label = {
-                Text("Password")
+                Text(stringResource(R.string.login_password))
             },
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
@@ -129,7 +130,7 @@ Unit, onLoginSuccess: () -> Unit) {
                          println("TOKEN SAVED")
                          onLoginSuccess()
                      } catch (e: Exception) {
-                         loginError = "Incorrect email or password"
+                         loginError = context.getString(R.string.login_error)
                          Log.e("LOGIN", "LOGIN ERROR: ${e.message}")
                      }
                 }
@@ -137,7 +138,7 @@ Unit, onLoginSuccess: () -> Unit) {
 
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Login")
+            Text(stringResource(R.string.login_button))
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -178,14 +179,14 @@ Unit, onLoginSuccess: () -> Unit) {
                        },
              modifier = Modifier.fillMaxWidth()
         ) {
-             Text(text = "Continue with Google")
+            Text(stringResource(R.string.login_google))
         }
 
         Button(
             onClick = onRegisterClick,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Register")
+            Text(stringResource(R.string.login_register))
         }
     }
 }

@@ -60,5 +60,11 @@
     <string name="dialog_weekly_target">Цель на неделю: %1$d</string>
     <string name="dialog_cancel">Отмена</string>
     <string name="dialog_add">Добавить</string>
+    <string name="login_email">Электронная почта</string>
+    <string name="login_password">Пароль</string>
+    <string name="login_button">Войти</string>
+    <string name="login_google">Продолжить с Google</string>
+    <string name="login_register">Зарегистрироваться</string>
+    <string name="login_error">Неверная электронная почта или пароль</string>
 
 </resources>

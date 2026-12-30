@@ -10,7 +10,7 @@
 
     <string name="welcome_feature_lessons">Short 2–3 minute lessons each day</string>
 
-    <string name="welcome_feature_progress">Progress and steaks without pressure</string>
+    <string name="welcome_feature_progress">Progress and streaks without pressure</string>
 
     <string name="next">Next</string>
     <string name="welcome_description">Learn to build habits using proven methods</string>
@@ -47,7 +47,7 @@
     <string name="home_greeting">Good morning 👋</string>
     <string name="home_today">Today</string>
     <string name="home_add_habit">+ Add habit</string>
-    <string name="home_today_progress">Today\'s progress/</string>
+    <string name="home_today_progress">Today\'s progress</string>
     <string name="home_tab_home">Home</string>
     <string name="home_tab_stats">Stats</string>
     <string name="home_tab_profile">Profile</string>
@@ -68,6 +68,12 @@
     <string name="dialog_weekly_target">Weekly target: %1$d</string>
     <string name="dialog_cancel">Cancel</string>
     <string name="dialog_add">Add</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Login</string>
+    <string name="login_google">Continue with Google</string>
+    <string name="login_register">Register</string>
+    <string name="login_error">Incorrect email or password</string>
 
 
 </resources>
