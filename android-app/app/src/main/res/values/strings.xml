@@ -55,5 +55,19 @@
     <string name="profile_title">Profile</string>
     <string name="profile_habits_count">Number of habits: %1$d</string>
     <string name="profile_logout">Sign out</string>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_streak">Current streak: %1$d</string>
+    <string name="stats_weekly">Completed this week: %1$d</string>
+    <string name="stats_recent">Recent completions: %1$d</string>
+    <string name="stats_skipped">Skipped: %1$d</string>
+    <string name="stats_loading">Loading statistics…</string>
+    <string name="stats_streak_label">Current streak</string>
+    <string name="stats_weekly_label">This week</string>
+    <string name="dialog_add_habit">Add habit</string>
+    <string name="dialog_habit_name">Habit name</string>
+    <string name="dialog_weekly_target">Weekly target: %1$d</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_add">Add</string>
+
 
 </resources>

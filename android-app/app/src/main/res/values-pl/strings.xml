@@ -47,5 +47,19 @@
     <string name="profile_title">Profil</string>
     <string name="profile_habits_count">Liczba nawyków: %1$d</string>
     <string name="profile_logout">Wyloguj się</string>
+    <string name="stats_title">Statystyki</string>
+    <string name="stats_streak">Aktualna seria: %1$d</string>
+    <string name="stats_weekly">Wykonano w tym tygodniu: %1$d</string>
+    <string name="stats_recent">Wykonano w ostatnich dniach: %1$d</string>
+    <string name="stats_skipped">Pominięto: %1$d</string>
+    <string name="stats_loading">Ładowanie statystyk…</string>
+    <string name="stats_streak_label">Aktualna seria</string>
+    <string name="stats_weekly_label">W tym tygodniu</string>
+    <string name="dialog_add_habit">Dodaj nawyk</string>
+    <string name="dialog_habit_name">Nazwa nawyku</string>
+    <string name="dialog_weekly_target">Cel tygodniowy: %1$d</string>
+    <string name="dialog_cancel">Anuluj</string>
+    <string name="dialog_add">Dodaj</string>
+
 
 </resources>

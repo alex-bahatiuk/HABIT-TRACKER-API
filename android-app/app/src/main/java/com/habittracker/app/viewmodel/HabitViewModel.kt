@@ -67,7 +67,8 @@ class HabitViewModel : ViewModel() {
 
     fun createHabit(
             token: String,
-            name: String
+            name: String,
+            targetPerWeek: Int? = null
         ) {
             viewModelScope.launch {
                 try {
@@ -75,7 +76,7 @@ class HabitViewModel : ViewModel() {
                         token = token,
                         habit = HabitCreate(
                             name = name,
-                            target_per_week = null
+                            target_per_week = targetPerWeek
                         )
                     )
 

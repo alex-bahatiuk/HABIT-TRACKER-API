@@ -47,5 +47,18 @@
     <string name="profile_title">Профиль</string>
     <string name="profile_habits_count">Количество привычек: %1$d</string>
     <string name="profile_logout">Выйти из аккаунта</string>
+    <string name="stats_title">Статистика</string>
+    <string name="stats_streak">Текущая серия: %1$d</string>
+    <string name="stats_weekly">Выполнено за неделю: %1$d</string>
+    <string name="stats_recent">Выполнено за последние дни: %1$d</string>
+    <string name="stats_skipped">Пропущено: %1$d</string>
+    <string name="stats_loading">Загрузка статистики…</string>
+    <string name="stats_streak_label">Текущая серия</string>
+    <string name="stats_weekly_label">За неделю</string>
+    <string name="dialog_add_habit">Добавить привычку</string>
+    <string name="dialog_habit_name">Название привычки</string>
+    <string name="dialog_weekly_target">Цель на неделю: %1$d</string>
+    <string name="dialog_cancel">Отмена</string>
+    <string name="dialog_add">Добавить</string>
 
 </resources>

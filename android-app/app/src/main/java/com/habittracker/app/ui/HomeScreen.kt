@@ -45,6 +45,7 @@ import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Slider
 
 @Composable
 fun HomeScreen(onLogout: () -> Unit){
@@ -280,6 +281,9 @@ fun HomeScreen(onLogout: () -> Unit){
                 var habitName by remember {
                     mutableStateOf("")
                 }
+                var targetPerWeek by remember {
+                    mutableStateOf(7)
+                }
 
                 AlertDialog(
                     onDismissRequest = {
@@ -287,20 +291,40 @@ fun HomeScreen(onLogout: () -> Unit){
                     },
 
                     title = {
-                        Text("Add habit")
+                        Text(stringResource(R.string.dialog_add_habit))
                     },
 
                     text = {
-                        OutlinedTextField(
-                            value = habitName,
-                            onValueChange = {
-                                habitName = it
-                            },
-                            label = {
-                                Text("Habit name")
-                            },
-                            singleLine = true
-                        )
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedTextField(
+                                value = habitName,
+                                onValueChange = {
+                                    habitName = it
+                                },
+                                label = {
+                                    Text(stringResource(R.string.dialog_habit_name))
+                                },
+                                singleLine = true
+                            )
+
+                            Text(
+                                stringResource(
+                                    R.string.dialog_weekly_target,
+                                    targetPerWeek
+                                )
+                            )
+
+                            Slider(
+                                value = targetPerWeek.toFloat(),
+                                onValueChange = {
+                                    targetPerWeek = it.toInt()
+                                },
+                                valueRange = 1f..7f,
+                                steps = 5
+                            )
+                        }
                     },
 
                     confirmButton = {
@@ -311,13 +335,13 @@ fun HomeScreen(onLogout: () -> Unit){
                                 if (name.isNotEmpty()) {
                                     val token = TokenManager.getToken(context)
                                     if (token != null) {
-                                        viewModel.createHabit(token = token, name = name)
+                                        viewModel.createHabit(token = token, name = name, targetPerWeek =  targetPerWeek)
                                     }
                                     showAddDialog = false
                                 }
                             }
                         ) {
-                            Text("Add")
+                            Text(stringResource(R.string.dialog_add))
                         }
                     },
 
@@ -327,7 +351,7 @@ fun HomeScreen(onLogout: () -> Unit){
                                 showAddDialog = false
                             }
                         ) {
-                            Text("Cancel")
+                            Text(stringResource(R.string.dialog_cancel))
                         }
                     }
                 )
